@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>DesignSifu — Hong Kong Interior Design Directory</title>
+    <meta
+      name="description"
+      content="DesignSifu is a directory of interior design services across Hong Kong. Search by district, category, budget, and availability."
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to results</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">DS</div>
+          <div class="brand__text">
+            <div class="brand__name">DesignSifu</div>
+            <div class="brand__tag">Hong Kong interior design directory</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__link" href="#directory">Directory</a>
+          <a class="nav__link" href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title">Find interior design services across Hong Kong</h1>
+          <p class="hero__subtitle">
+            Search by district, category, and budget. Save time comparing studios, contractors, and consultants.
+          </p>
+
+          <div class="callout" role="note" aria-label="Demo data note">
+            <strong>Note:</strong> This directory ships with <strong>demo listings</strong> so it works immediately. Replace
+            the data in <code>assets/data.js</code> with real businesses when you’re ready.
+          </div>
+        </div>
+      </section>
+
+      <section id="directory" class="directory">
+        <div class="container">
+          <div class="filters" role="region" aria-label="Search and filters">
+            <div class="filters__row">
+              <label class="field" for="q">
+                <span class="field__label">Search</span>
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="e.g., residential, Central, space planning…"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="field" for="district">
+                <span class="field__label">District</span>
+                <select id="district" name="district">
+                  <option value="">All districts</option>
+                </select>
+              </label>
+
+              <label class="field" for="category">
+                <span class="field__label">Category</span>
+                <select id="category" name="category">
+                  <option value="">All categories</option>
+                </select>
+              </label>
+
+              <label class="field" for="budget">
+                <span class="field__label">Budget</span>
+                <select id="budget" name="budget">
+                  <option value="">Any</option>
+                  <option value="$">$ (value-focused)</option>
+                  <option value="$$">$$ (mid-range)</option>
+                  <option value="$$$">$$$ (premium)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filters__row filters__row--secondary">
+              <label class="toggle" for="verifiedOnly">
+                <input id="verifiedOnly" type="checkbox" />
+                <span>Verified only</span>
+              </label>
+
+              <label class="toggle" for="availableSoon">
+                <input id="availableSoon" type="checkbox" />
+                <span>Available soon</span>
+              </label>
+
+              <div class="filters__meta" aria-live="polite" aria-atomic="true">
+                <span id="resultCount">0</span> results
+              </div>
+
+              <button id="reset" class="btn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid" id="results" aria-live="polite" aria-busy="false"></div>
+
+          <div id="empty" class="empty" hidden>
+            <h2 class="empty__title">No matches</h2>
+            <p class="empty__text">Try removing a filter or searching by a different keyword.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="container">
+          <h2 class="sectionTitle">What’s inside</h2>
+          <div class="about__grid">
+            <div class="about__card">
+              <h3 class="about__title">Fast search</h3>
+              <p class="about__text">Search across names, tags, districts served, and specialties.</p>
+            </div>
+            <div class="about__card">
+              <h3 class="about__title">Filters that matter</h3>
+              <p class="about__text">District, category, budget, verification, and near-term availability.</p>
+            </div>
+            <div class="about__card">
+              <h3 class="about__title">Easy to edit</h3>
+              <p class="about__text">All listings live in <code>assets/data.js</code> as a single array.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">© <span id="year"></span> DesignSifu</div>
+        <div class="footer__right">
+          <span class="muted">Built as a static directory (no backend required).</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
